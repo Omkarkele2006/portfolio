@@ -1,0 +1,31 @@
+/* src/components/Icon/Icon.module.css */
+.iconWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  cursor: pointer;
+}
+
+.iconWrapper:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.iconImage {
+  font-size: 32px;
+}
+
+.iconTitle {
+  font-size: 12px;
+  margin-top: 5px;
+  text-align: center;
+  word-wrap: break-word;
+}

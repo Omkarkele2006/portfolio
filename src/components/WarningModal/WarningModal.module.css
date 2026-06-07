@@ -1,0 +1,72 @@
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modalContent {
+    background: #1e1e1e;
+    color: #e0e0e0;
+    border: 1px solid #c82333;
+    border-radius: 8px;
+    padding: 30px 40px;
+    text-align: center;
+    max-width: 400px;
+    box-shadow: 0 5px 25px rgba(255, 0, 0, 0.2);
+    transform: scale(0.9);
+    animation: popIn 0.3s ease-in-out forwards;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.warningIcon {
+    width: 50px;
+    height: 50px;
+    color: #c82333;
+    margin-bottom: 15px;
+}
+
+.modalContent h2 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    color: #e0e0e0;
+}
+
+.modalContent p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.confirmButton {
+    background: #c82333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.confirmButton:hover {
+    background: #a51c2a;
+}
