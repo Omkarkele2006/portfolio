@@ -4,6 +4,7 @@ import { LinkedInIcon, GithubIcon, TwitterIcon, InstaIcon } from '../components/
 import EngineeringLog from '../components/EngineeringLog/EngineeringLog';
 import { projects } from "../data/projects";
 import ProjectModal from "../components/ProjectModal/ProjectModal";
+import ImpactModal from "../components/ImpactModel/ImpactModal";
 import {
     trackProjectView,
     trackEvent,
@@ -14,6 +15,7 @@ function LiteMode() {
     // SPA Routing State
     const [currentView, setCurrentView] = useState('portfolio');
     const [selectedProject, setSelectedProject] = useState(null);
+    const [impactModal, setImpactModal] = useState(null);
     // Scroll to top on view change
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -111,25 +113,39 @@ function LiteMode() {
                     <h2>Impact</h2>
 
                     <div className={styles.impactGrid}>
-                        <div className={styles.impactCard}>
-                            <h3>8+</h3>
+
+                        <div
+                            className={styles.impactCard}
+                            onClick={() => setImpactModal("projects")}
+                        >
+                            <h3>6+</h3>
                             <p>Projects Built</p>
                         </div>
 
-                        <div className={styles.impactCard}>
+                        <div
+                            className={styles.impactCard}
+                            onClick={() => setImpactModal("research")}
+                        >
                             <h3>2</h3>
                             <p>Research Papers</p>
                         </div>
 
-                        <div className={styles.impactCard}>
+                        <div
+                            className={styles.impactCard}
+                            onClick={() => setImpactModal("patents")}
+                        >
                             <h3>7</h3>
-                            <p>Patent Filed</p>
+                            <p>Patents</p>
                         </div>
 
-                        <div className={styles.impactCard}>
+                        <div
+                            className={styles.impactCard}
+                            onClick={() => setImpactModal("technologies")}
+                        >
                             <h3>15+</h3>
                             <p>Technologies Used</p>
                         </div>
+
                     </div>
                 </section>
                 <section id="about" className={styles.section}>
@@ -225,7 +241,7 @@ function LiteMode() {
                         </div>
 
                         <div className={styles.achievementCard}>
-                            <h3>2+</h3>
+                            <h3>2</h3>
                             <h4>Research Papers</h4>
                             <p>
                                 Research contributions in AI, fuzzy logic, education,
@@ -234,7 +250,7 @@ function LiteMode() {
                         </div>
 
                         <div className={styles.achievementCard}>
-                            <h3>10+</h3>
+                            <h3>6+</h3>
                             <h4>Engineering Projects</h4>
                             <p>
                                 Full-stack, AI-powered, IoT, database, and research-driven
@@ -289,11 +305,41 @@ function LiteMode() {
                 <section id="certifications" className={styles.section}>
                     <h2>Certifications</h2>
                     <div className={styles.certGrid}>
-                        <a href="https://drive.google.com/file/d/1vlsS1pbFwNhRaUjQzJEvZJ0HrzpGqGY-/view?usp=sharing" target="_blank" rel="noopener noreferrer" className={styles.certCard}>Front End Web Developer by Infosys Springboard</a>
-                        <a href="https://drive.google.com/file/d/1hgyqNzNy3fZCHEJ3s0_vzgryoEPyVl_r/view?usp=sharing" target="_blank" rel="noopener noreferrer" className={styles.certCard}>Artificial Intelligence Foundation by Infosys Springboard</a>
-                        <a href="https://drive.google.com/file/d/19LfmDXHeP8v1m30zpKrUHFdgqgNFZcVF/view?usp=sharing" target="_blank" rel="noopener noreferrer" className={styles.certCard}>Networking and Web Technology by Infosys Springboard</a>
-                        <a href="https://drive.google.com/file/d/1kBzxdErnApYH-QdnmJr0q23pGi92pufN/view?usp=sharing" target="_blank" rel="noopener noreferrer" className={styles.certCard}>Introduction to SQL by University of Michigan</a>
-                    </div>
+
+    <a
+        href="/Certificates/GenAI.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.certCard}
+    >
+        Google Cloud Generative AI Virtual Internship
+    </a>
+
+    <a
+        href="/Certificates/udemy.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.certCard}
+    >
+        The Complete Full-Stack Web Development Bootcamp
+    </a>
+                        <a
+        href="/Certificates/meta.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.certCard}
+    >
+        Meta Version Control
+    </a>
+    <a
+        href="/Certificates/FLY.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.certCard}
+    >
+        FLY-Scholar Leadership Program (USA)
+    </a>
+</div>
                 </section>
 
                 <section id="projects" className={styles.section}>
@@ -340,20 +386,26 @@ function LiteMode() {
                 <section id="contact" className={styles.section}>
                     <h2>Get In Touch</h2>
                     <p>I'm always open to discussing new projects, creative ideas, or opportunities. Feel free to reach out!</p>
-<a
- href="https://mail.google.com/mail/?view=cm&fs=1&to=omavkarkele@gmail.com"
- className={styles.contactButton}
- target="_blank"
- rel="noopener noreferrer"
- onClick={() =>
-   trackEvent(
-      "CONTACT_CLICK",
-      "email"
-   )
- }
->                    Say Hello</a>
+                    <a
+                        href="https://mail.google.com/mail/?view=cm&fs=1&to=omavkarkele@gmail.com"
+                        className={styles.contactButton}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() =>
+                            trackEvent(
+                                "CONTACT_CLICK",
+                                "email"
+                            )
+                        }
+                    >                    Say Hello</a>
                 </section>
             </main>
+            {impactModal && (
+                <ImpactModal
+                    type={impactModal}
+                    onClose={() => setImpactModal(null)}
+                />
+            )}
             {selectedProject && (
                 <ProjectModal
                     project={selectedProject}

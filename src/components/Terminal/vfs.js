@@ -19,8 +19,8 @@ Achievements
 
 - 7 Patent Applications
 - 2 Published Indian Patents
-- 2+ Research Papers
-- 10+ Engineering Projects
+- 2 Research Papers
+- 6+ Engineering Projects
 
 Domains:
 AI, Education Technology, Governance Systems,

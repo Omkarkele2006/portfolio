@@ -74,8 +74,8 @@ Highlights
 ----------
 • 7 Patent Applications
 • 2 Published Indian Patents
-• 2+ Research Papers
-• 8+ Engineering Projects
+• 2 Research Papers
+• 6+ Engineering Projects
 
 Mission
 -------
@@ -225,9 +225,9 @@ ACHIEVEMENTS
 
 • 2 Published Indian Patents
 
-• 2+ Research Papers
+• 2 Research Papers
 
-• 10+ Engineering Projects
+• 6+ Engineering Projects
 
 • AI Research & Innovation Initiatives
 `
